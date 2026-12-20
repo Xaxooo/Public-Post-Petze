@@ -1,0 +1,65 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: #151515;
+  color: #f6f6f6;
+  accent-color: #42c8ca;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0 }
+main { max-width: 500px; margin: auto; padding: 28px 20px 36px }
+header { margin-bottom: 28px }
+h1 { margin: 0; font-size: 30px; letter-spacing: -.03em }
+header p { margin: 2px 0; color: #a4a4a4 }
+fieldset { border: 0; padding: 0; margin: 0 0 26px; min-width: 0 }
+fieldset + fieldset { border-top: 1px solid #444 }
+legend { float: left; width: 100%; font-size: 19px; font-weight: 650; margin: 0 0 16px }
+fieldset + fieldset legend { padding-top: 24px }
+label { display: block; font-size: 14px; color: #ccc; margin-bottom: 6px }
+input:not([type=checkbox]), textarea {
+  display: block; width: 100%; margin-bottom: 16px; padding: 11px 12px;
+  min-height: 46px; background: #222; color: inherit;
+  border: 1px solid #484848; border-radius: 6px; font: inherit;
+}
+textarea { resize: vertical }
+input::placeholder { color: #929292 }
+button {
+  background: #42c8ca; color: #102324; border: 1px solid transparent;
+  border-radius: 6px; font: inherit; font-weight: 650;
+  min-height: 46px; padding: 10px 16px; cursor: pointer; width: 100%;
+}
+button.secondary { background: #252525; color: #f6f6f6; border-color: #484848 }
+button:disabled { opacity: .5; cursor: wait }
+:focus-visible { outline: 2px solid #42c8ca; outline-offset: 3px }
+.actions { display: flex; gap: 10px }
+.actions button { flex: 1; width: auto; min-width: 0 }
+.toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 48px; margin-bottom: 16px; font-size: 16px; color: inherit;
+  cursor: pointer;
+}
+.toggle input {
+  appearance: none; width: 46px; height: 26px; margin: 0;
+  background: #444; border-radius: 20px; position: relative; cursor: pointer;
+}
+.toggle input::after {
+  content: ""; position: absolute; width: 18px; height: 18px;
+  top: 4px; left: 4px; border-radius: 50%; background: #f6f6f6;
+}
+.toggle input:checked { background: #42c8ca }
+.toggle input:checked::after { left: 24px; background: #102324 }
+.status { margin: 10px 0 0; font-size: 14px; color: #b5e875; overflow-wrap: anywhere }
+.error { color: #ff657a !important }
+#load { color: #aaa; font-size: 14px }
+#signal { margin-top: 14px; padding: 12px; background: #222; border-radius: 6px }
+.signal-line { display: flex; justify-content: space-between; gap: 8px; font-size: 14px }
+meter { display: block; width: 100%; height: 14px; margin-top: 8px }
+@media (max-width: 340px) { .actions { flex-direction: column } }
+.toggle {
+    clear: both;
+    width: 100%;
+}
+.toggle input {
+    flex: 0 0 46px;
+}
