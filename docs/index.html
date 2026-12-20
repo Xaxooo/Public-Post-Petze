@@ -5,57 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Post Petze</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
   <script src="script.js" defer></script>
-  <script src="/script.js" defer></script>
 </head>
 <body>
 <main>
   <header>
     <h1>Post Petze</h1>
-    <p>Konfiguration</p>
+    <p>Telegram-Konfiguration</p>
   </header>
-  <p id="load" role="status">Konfiguration wird geladen …</p>
-  <button id="retry" type="button" hidden>Erneut laden</button>
+
+  <p id="load" role="status">Die aktuellen Geräteeinstellungen sind hier nicht abrufbar.</p>
+
   <form id="config">
-    <fieldset disabled>
-      <legend>WLAN</legend>
-      <label for="ssid">SSID</label>
-      <input id="ssid" autocomplete="off" autocapitalize="none" spellcheck="false">
-      <label for="password">Passwort</label>
-      <input id="password" type="password" placeholder="Unverändert" autocomplete="new-password">
-      <div class="actions">
-        <button type="button" data-save="wifi">Speichern</button>
-        <button type="button" id="rssi" class="secondary">Signal prüfen</button>
-      </div>
-      <p class="status" id="wifiStatus" role="status" hidden></p>
-      <div id="signal" hidden>
-        <div class="signal-line"><span id="quality"></span><strong id="dbm"></strong></div>
-        <meter id="meter" min="-100" max="-30" low="-80" high="-65" optimum="-30" aria-label="WLAN-Signalstärke"></meter>
-      </div>
-    </fieldset>
-    <fieldset disabled>
+    <fieldset>
       <legend>Telegram</legend>
-      <label for="token">Bot-Token</label>
-      <input id="token" type="password" placeholder="Unverändert" autocomplete="off" spellcheck="false">
-      <label for="chat">Chat-ID</label>
-      <input id="chat" placeholder="Unverändert" autocomplete="off" autocapitalize="none" spellcheck="false">
-      <label for="message">Nachricht</label>
-      <textarea id="message" rows="3"></textarea>
-      <button type="button" data-save="telegram">Speichern</button>
+      <label for="message">Neue Benachrichtigungsnachricht</label>
+      <textarea id="message" rows="3" placeholder="Neue Nachricht eingeben"></textarea>
+      <button type="button" id="saveMessage">Konfiguration senden</button>
       <p class="status" id="telegramStatus" role="status" hidden></p>
     </fieldset>
-    <fieldset disabled>
+
+    <fieldset>
       <legend>Antenne</legend>
-      <label class="toggle" for="antenna">
-        <span>Externe Antenne</span>
-        <input id="antenna" type="checkbox">
-      </label>
-      <button type="button" data-save="antenna">Speichern</button>
+      <label for="antenna">Antenne auswählen</label>
+      <select id="antenna">
+        <option value="" selected>Nicht ausgewählt</option>
+        <option value="false">Intern</option>
+        <option value="true">Extern</option>
+      </select>
+      <button type="button" id="saveAntenna">Konfiguration senden</button>
       <p class="status" id="antennaStatus" role="status" hidden></p>
     </fieldset>
   </form>
+  <noscript>Zum Senden der Konfiguration ist JavaScript erforderlich.</noscript>
 </main>
 </body>
 </html>
